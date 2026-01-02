@@ -1,0 +1,54 @@
+{% extends 'hospital/patient_base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    .payment-card {
+        box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+        transition: 0.3s;
+        width: 40%;
+        margin: auto;
+        border-radius: 10px;
+        background-color: white;
+        padding: 30px;
+        text-align: center;
+        margin-top: 50px;
+    }
+    .payment-header {
+        color: #337AB7;
+        margin-bottom: 20px;
+    }
+    .amount {
+        font-size: 40px;
+        color: #28a745;
+        font-weight: bold;
+    }
+    .bkash-logo {
+        width: 100px;
+        margin-bottom: 20px;
+    }
+</style>
+
+<div class="payment-card">
+    <h2 class="payment-header">Confirm Appointment Payment</h2>
+    <hr>
+    
+    <p>Doctor Consultation Fee</p>
+    <div class="amount">৳ {{ fee }}</div>
+    
+    <br>
+    <p>Please complete your payment to book the appointment.</p>
+    
+    <img src="https://logos-download.com/wp-content/uploads/2022/01/BKash_Logo_icon.png" class="bkash-logo" alt="bKash">
+    
+    <br><br>
+    
+    <a href="{% url 'patient-payment-success' %}" class="btn btn-primary btn-lg btn-block">
+        <i class="fa fa-credit-card"></i> Pay Now (Dummy)
+    </a>
+    
+    <br>
+    <a href="/patient-book-appointment" class="btn btn-danger btn-sm">Cancel</a>
+</div>
+
+{% endblock content %}

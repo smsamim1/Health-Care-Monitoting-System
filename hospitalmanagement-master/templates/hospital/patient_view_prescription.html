@@ -1,0 +1,49 @@
+{% extends 'hospital/patient_base.html' %}
+{% block content %}
+
+<head>
+  <style>
+    .card { box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2); transition: 0.3s; width: 95%; margin: auto; margin-top: 20px; }
+    .card:hover { box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2); }
+    .header { background-color: #007bff; color: white; padding: 10px; text-align: center; }
+  </style>
+</head>
+
+<div class="card">
+  <div class="header">
+      <h3>My Prescriptions</h3>
+  </div>
+  
+  <div style="padding: 20px;">
+    <table class="table table-hover table-bordered table-striped">
+        <thead class="thead-dark">
+            <tr>
+                <th>Date</th>
+                <th>Doctor Name</th>
+                <th>Symptoms</th>
+                <th>Prescription (Medicine & Rules)</th>
+                <th>Download</th> </tr>
+        </thead>
+        <tbody>
+            {% for p in prescriptions %}
+            <tr>
+                <td>{{ p.date }}</td>
+                <td>Dr. {{ p.doctor.get_name }} ({{p.doctor.department}})</td>
+                <td>{{ p.symptoms }}</td>
+                <td><pre style="font-family: inherit; background: none; border: none;">{{ p.prescription }}</pre></td>
+                <td>
+                    <a href="{% url 'download-prescription' p.id %}" class="btn btn-sm btn-danger" target="_blank">
+                        Download PDF
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="text-center">No prescriptions found yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+  </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,39 @@
+{% extends 'hospital/doctor_base.html' %}
+{% load widget_tweaks %}
+{% block content %}
+
+<head>
+  <style>
+    .form-container {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        width: 80%;
+        margin: auto;
+        margin-top: 30px;
+    }
+  </style>
+</head>
+
+<div class="container form-container">
+    <h3 class="text-center text-info">Add Prescription for {{patient.get_name}}</h3>
+    <hr>
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label>Symptoms / Diagnosis</label>
+            {% render_field prescriptionForm.symptoms class="form-control" placeholder="Example: Fever, Headache" %}
+        </div>
+
+        <div class="form-group">
+            <label>Prescription (Medicine & Rules)</label>
+            {% render_field prescriptionForm.prescription class="form-control" rows="5" placeholder="Example: 1. Napa Extra - 1+0+1 (After meal)" %}
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Submit Prescription</button>
+    </form>
+</div>
+
+{% endblock content %}

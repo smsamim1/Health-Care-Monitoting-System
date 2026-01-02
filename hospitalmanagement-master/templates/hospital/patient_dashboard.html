@@ -1,0 +1,139 @@
+{% extends 'hospital/patient_base.html' %}
+{% load static %}
+
+{% block content %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<br><br>
+
+<div class="container">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert shadow" role="alert" style="background-color: #ffcccc; border-left: 8px solid red; color: black; padding: 20px; margin-bottom: 15px; border-radius: 5px;">
+                <div class="row align-items-center">
+                    <div class="col-auto">
+                        <h2 style="color: red; margin: 0;">⚠️</h2>
+                    </div>
+                    <div class="col">
+                        <h4 class="alert-heading" style="color: #cc0000; margin: 0; font-weight: bold;">Health Alert!</h4>
+                        <p class="mb-0" style="font-size: 18px; color: black; font-weight: 500;">
+                            {{ message }}
+                        </p>
+                    </div>
+                    <div class="col-auto">
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close" style="color: red; opacity: 1;">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% endif %}
+</div>
+
+{% include 'hospital/patient_dashboard_cards.html' %}
+<br>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="d-inline">Health Analytics (Heart Rate & Oxygen)</h4>
+                </div>
+                <div class="card-body">
+                    <canvas id="healthChart" style="max-height: 400px;"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br><br>
+
+<div class="container-fluid">
+    <div class="card shadow">
+        <div class="card-header bg-info text-white">
+            <h4 class="d-inline">My Health Records History</h4>
+            <a href="/patient-add-health-record" class="btn btn-warning float-right btn-sm">Add New Record</a>
+        </div>
+        <div class="card-body">
+            <table class="table table-hover table-bordered">
+                <thead class="thead-light">
+                    <tr>
+                        <th>Date</th>
+                        <th>BP (Sys/Dia)</th>
+                        <th>Heart Rate</th>
+                        <th>Temp (°F)</th>
+                        <th>Oxygen (%)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in health_records %}
+                    <tr>
+                        <td>{{ record.checkup_date|date:"d M Y, h:i A" }}</td>
+                        <td>{{ record.bp_systolic }} / {{ record.bp_diastolic }}</td>
+                        <td>{{ record.heart_rate }} bpm</td>
+                        <td>{{ record.temperature }}</td>
+                        <td>{{ record.oxygen_level }}%</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center">No health records found. Please add data to see analytics.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<br><br><br>
+
+<script>
+    var dates = {{ date_list|default:"[]"|safe }};
+    var heartRates = {{ heart_rate_list|default:"[]"|safe }};
+    var oxygenLevels = {{ oxygen_list|default:"[]"|safe }};
+
+    var ctx = document.getElementById('healthChart').getContext('2d');
+    var myChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: dates,
+            datasets: [
+                {
+                    label: 'Heart Rate (bpm)',
+                    data: heartRates,
+                    borderColor: '#ff6384',
+                    backgroundColor: 'rgba(255, 99, 132, 0.1)',
+                    borderWidth: 3,
+                    tension: 0.3,
+                    fill: true
+                },
+                {
+                    label: 'Oxygen Level (%)',
+                    data: oxygenLevels,
+                    borderColor: '#36a2eb',
+                    backgroundColor: 'rgba(54, 162, 235, 0.1)',
+                    borderWidth: 3,
+                    tension: 0.3,
+                    fill: true
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: false 
+                }
+            },
+            interaction: {
+                mode: 'index',
+                intersect: false,
+            },
+        }
+    });
+</script>
+
+{% endblock content %}

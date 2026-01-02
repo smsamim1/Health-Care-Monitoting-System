@@ -1,0 +1,87 @@
+{% extends 'hospital/homebase.html' %}
+{% load static %}
+
+{% block content %}
+
+<head>
+  <style media="screen">
+    /* জুমবোট্রন বা মেইন ব্যানার স্টাইল */
+    .jumbotron {
+      margin-top: 0px;
+      margin-bottom: 0px;
+      /* আপনার নতুন ব্যাকগ্রাউন্ড ইমেজ */
+      background-image: url('{% static "images/homepage_bg.jpg" %}');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      height: 550px; /* হাইট একটু বাড়ালাম যাতে সুন্দর দেখায় */
+      
+      /* ছবির ওপর হালকা কালো শেড (Overlay) যাতে লেখা স্পষ্ট হয় */
+      background-color: rgba(0, 0, 0, 0.5); 
+      background-blend-mode: overlay;
+      
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .jumbotron h1 {
+      text-align: center;
+      color: white;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.7); /* লেখার নিচে সুন্দর ছায়া */
+    }
+
+    .jumbotron p {
+      color: #f8f9fa;
+      font-size: 1.2rem;
+    }
+
+    /* অ্যাপয়েন্টমেন্ট সেকশন */
+    .emergency-text {
+      color: white;
+      font-weight: bold;
+      margin-top: 20px;
+      text-shadow: 1px 1px 5px black;
+    }
+
+    .btn-custom {
+      background-color: #007bff;
+      border: none;
+      padding: 12px 30px;
+      font-size: 1.2rem;
+      border-radius: 30px;
+      transition: 0.3s;
+    }
+    
+    .btn-custom:hover {
+      background-color: #0056b3;
+      transform: scale(1.05); /* মাউস নিলে একটু বড় হবে */
+    }
+
+  </style>
+</head>
+
+<div class="jumbotron">
+  <h1 class="display-4">Advanced Healthcare Monitoring</h1>
+  <p class="lead">Your Health, Our Priority - 24/7 Smart Monitoring System</p>
+  
+  <br>
+  
+  <h3 class="emergency-text">Need Medical Help?</h3>
+  <br>
+  <p class="lead">
+    <a class="btn btn-primary btn-custom" href="/patientclick" role="button">
+      <i class="fa fa-calendar-check-o"></i> Take Appointment
+    </a>
+  </p>
+</div>
+
+<br><br><br>
+{% include "hospital/admin_doctor_patient_card.html" %}
+<br><br><br>
+
+{% endblock content %}

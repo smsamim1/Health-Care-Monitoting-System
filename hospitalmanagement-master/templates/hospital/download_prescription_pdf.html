@@ -1,0 +1,53 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<style type="text/css">
+    body { font-family: Helvetica, sans-serif; padding: 30px; }
+    .header { text-align: center; color: #264d73; border-bottom: 2px solid #264d73; margin-bottom: 20px; padding-bottom: 10px; }
+    .info-table { width: 100%; margin-bottom: 20px; }
+    .info-table td { padding: 5px; }
+    .rx-header { font-size: 24px; font-weight: bold; margin-top: 20px; margin-bottom: 10px; }
+    .medicine-box { border: 1px solid #ddd; padding: 15px; min-height: 200px; }
+    .footer { text-align: center; margin-top: 50px; font-size: 12px; color: #777; }
+</style>
+</head>
+<body>
+    <div class="header">
+        <h1>HOSPITAL MANAGEMENT SYSTEM</h1>
+        <h3>Prescription</h3>
+    </div>
+
+    <table class="info-table">
+        <tr>
+            <td><strong>Doctor Name:</strong> Dr. {{doctor.get_name}}</td>
+            <td><strong>Date:</strong> {{date}}</td>
+        </tr>
+        <tr>
+            <td><strong>Department:</strong> {{doctor.department}}</td>
+            <td><strong>Mobile:</strong> {{doctor.mobile}}</td>
+        </tr>
+    </table>
+    <hr>
+    <table class="info-table">
+        <tr>
+            <td><strong>Patient Name:</strong> {{patient.get_name}}</td>
+            <td><strong>Age:</strong> 25 (Approx)</td> </tr>
+        <tr>
+            <td><strong>Address:</strong> {{patient.address}}</td>
+            <td><strong>Mobile:</strong> {{patient.mobile}}</td>
+        </tr>
+        <tr>
+            <td colspan="2"><strong>Symptoms:</strong> {{symptoms}}</td>
+        </tr>
+    </table>
+
+    <div class="rx-header">Rx</div>
+    <div class="medicine-box">
+        <pre style="font-family: Helvetica, sans-serif;">{{medicine}}</pre>
+    </div>
+
+    <div class="footer">
+        <p>This is a computer-generated document. No signature is required.</p>
+    </div>
+</body>
+</html>
