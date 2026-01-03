@@ -1074,9 +1074,14 @@ def patient_add_health_record_view(request):
                 alert_messages.append(f"⚠️ Low Heart Rate detected ({record.heart_rate} bpm).")
 
             # 3. Blood Pressure Check
-            if record.bp_systolic > 140 or record.bp_diastolic > 90:
+            if record.bp_systolic > 130 or record.bp_diastolic > 90:
                 print("DEBUG: High BP Found")
                 alert_messages.append("⚠️ High Blood Pressure detected.")
+
+                 # আপনার যোগ করা নতুন পার্ট (সঠিক লজিক ও ইনডেন্টেশন সহ)
+            elif record.bp_systolic < 110 or record.bp_diastolic < 70: # লো বিপি সাধারণত ৯০/৬০ এর নিচে ধরা হয়, তবে আপনি আপনার প্রয়োজন মতো রেঞ্জ দিতে পারেন
+                print("DEBUG: Low BP Found")
+                alert_messages.append("⚠️ Low Blood Pressure detected.")
 
             # 4. Temperature Check
             if record.temperature > 98:
